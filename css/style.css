@@ -26,29 +26,30 @@ body {
 }
 
 /* ---------- Navigation ---------- */
+/* ---------- Navigation ---------- */
 nav {
   max-width: 760px;
   margin: 0 auto;
-  padding: 20px 0;
+  padding: 28px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 15px;
 }
-nav .logo { font-weight: 800; font-size: 13px; width: 150px; }
-nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+nav .logo { font-weight: 800; font-size: 20px; width: 200px; }
+nav ul { list-style: none; display: flex; gap: 36px; margin: 0; padding: 0; }
 nav a { color: var(--ink); text-decoration: none; }
 nav ul a:hover { text-decoration: underline; }
 nav .social {
-  width: 150px;
+  width: 200px;
   display: flex;
-  gap: 14px;
+  gap: 20px;
   justify-content: flex-end;
   align-items: center;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 18px;
 }
-nav .social svg { width: 12px; height: 12px; fill: var(--ink); display: block; }
+nav .social svg { width: 18px; height: 18px; fill: var(--ink); display: block; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -146,9 +147,181 @@ h1 {
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 720px) {
+  nav { font-size: 13px; }
+  nav .logo { width: auto; font-size: 16px; }
+  nav ul { gap: 16px; }
   nav .social { display: none; }
-  nav .logo { width: auto; }
-  .hero { flex-direction: column; align-items: flex-start; margin-top: 40px; }
-  .visual { align-self: center; margin: 20px 20px 0; }
+
+  /* ====== Page Contact (s'ajoute à style.css) ====== */
+
+/* Lien actif dans le menu */
+nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
+nav a.logo { text-decoration: none; }
+
+.contact {
+  max-width: 760px;
+  margin: 70px auto 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+/* ---------- Colonne gauche ---------- */
+.intro { flex: 1; min-width: 0; }
+.intro .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+.intro .lead { font-size: 14px; line-height: 1.7; margin: 0 0 28px; max-width: 340px; }
+
+.info { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.info li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; }
+.info a { color: var(--ink); text-decoration: none; }
+.info a:hover { text-decoration: underline; }
+.info svg {
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+  flex: none;
+  background: var(--blob);
+  border-radius: 50%;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* ---------- Formulaire ---------- */
+.form-card {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #e3dc9a;
+  border-radius: 14px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field label { font-size: 12px; font-weight: 500; }
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  font: 400 13px 'Poppins', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fffdf0;
+  border: 1px solid #cfc85a;
+  border-radius: 6px;
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: #8a8a6a; }
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(10, 10, 90, 0.15);
+}
+
+.form-card .btn { cursor: pointer; font-family: 'Poppins', system-ui, sans-serif; padding: 10px 18px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .contact { flex-direction: column; margin-top: 40px; gap: 36px; }
+  .form-card { max-width: none; width: 100%; }
+}
+
+/* ====== Page Projets (s'ajoute à style.css) ====== */
+
+nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
+nav a.logo { text-decoration: none; }
+
+.projects {
+  max-width: 1000px;
+  margin: 60px auto 0;
+}
+
+/* ---------- En-tête ---------- */
+.projects-head { margin-bottom: 44px; }
+.projects-head .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+.projects-head .lead { font-size: 14px; line-height: 1.7; margin: 0; max-width: 460px; }
+
+/* ---------- Grille de 3 projets ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ---------- Carte projet ---------- */
+.project {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #e3dc9a;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.project:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(10, 10, 90, 0.12);
+}
+
+/* Photo du projet */
+.thumb {
+  aspect-ratio: 4 / 3;
+  background: var(--blob);   /* couleur affichée tant que la photo n'est pas ajoutée */
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  font-size: 0;              /* cache le texte alternatif si la photo manque */
+  color: transparent;
+  transition: transform 0.4s ease;
+}
+.project:hover .thumb img { transform: scale(1.05); }
+
+/* Texte */
+.body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.body h2 { font-size: 19px; font-weight: 800; margin: 0 0 8px; }
+.body p { font-size: 13px; line-height: 1.65; margin: 0 0 14px; }
+
+.tags { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  background: var(--accent);
+  border: 1px solid #cfc85a;
+  border-radius: 20px;
+}
+
+/* Boutons en bas de carte */
+.links { margin-top: auto; display: flex; align-items: center; gap: 16px; }
+.links .btn { cursor: pointer; }
+.links .code {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Tablette ---------- */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .projects { margin-top: 40px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
 }
