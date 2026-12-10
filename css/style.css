@@ -1,0 +1,154 @@
+/* ---------- Couleurs (modifiables ici) ---------- */
+:root {
+  --bg: #faf6c9;      /* fond jaune pâle */
+  --ink: #0a0a5a;     /* bleu marine du texte */
+  --accent: #f6ee6f;  /* bouton Resume */
+  --deco: #3b3a12;    /* croix et traits décoratifs */
+  --blob: #d3cbb0;    /* forme beige derrière la photo */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ---------- Page entièrement jaune ---------- */
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 0 24px 64px;
+  background: var(--bg);
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+nav .logo { font-weight: 800; font-size: 13px; width: 150px; }
+nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+nav a { color: var(--ink); text-decoration: none; }
+nav ul a:hover { text-decoration: underline; }
+nav .social {
+  width: 150px;
+  display: flex;
+  gap: 14px;
+  justify-content: flex-end;
+  align-items: center;
+  font-weight: 800;
+  font-size: 12px;
+}
+nav .social svg { width: 12px; height: 12px; fill: var(--ink); display: block; }
+
+/* ---------- Hero ---------- */
+.hero {
+  max-width: 760px;
+  margin: 70px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hello, .loc { font-size: 15px; font-weight: 500; margin: 0; }
+.hello { margin-bottom: 4px; }
+.loc { margin-bottom: 22px; }
+h1 {
+  font-size: clamp(44px, 6vw, 56px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 6px;
+}
+
+/* ---------- Bouton ---------- */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #2a2a2a;
+  font-size: 11px;
+  text-decoration: none;
+  border: 1px solid #cfc85a;
+  border-radius: 3px;
+  box-shadow: 0 0 8px 2px rgba(246, 238, 111, 0.9), 0 2px 0 #b8b04a;
+}
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Photo + décorations ---------- */
+.visual {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  flex: none;
+}
+.back {
+  position: absolute;
+  inset: -8px -4px 4px 0;
+  background: var(--blob);
+  border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+  transform: rotate(-8deg);
+}
+.outline {
+  position: absolute;
+  inset: -4px -14px -8px -12px;
+  width: calc(100% + 26px);
+  height: calc(100% + 12px);
+  fill: none;
+  stroke: var(--deco);
+  stroke-width: 0.8;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e9e2c4;
+  border-radius: 48% 52% 44% 56% / 50% 46% 54% 50%;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* la photo remplit la forme sans être déformée */
+  display: block;
+  font-size: 0;          /* cache le texte alternatif tant qu'il n'y a pas de photo */
+  color: transparent;
+}
+.plus {
+  position: absolute;
+  top: -6px;
+  right: -26px;
+  width: 26px;
+  height: 26px;
+  stroke: var(--deco);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  fill: none;
+}
+.slash {
+  position: absolute;
+  left: -22px;
+  bottom: 28px;
+  width: 42px;
+  height: 14px;
+  stroke: var(--deco);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  nav .social { display: none; }
+  nav .logo { width: auto; }
+  .hero { flex-direction: column; align-items: flex-start; margin-top: 40px; }
+  .visual { align-self: center; margin: 20px 20px 0; }
+}
