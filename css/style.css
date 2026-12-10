@@ -325,3 +325,63 @@ nav a.logo { text-decoration: none; }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Skills ---------- */
+.skills {
+  max-width: 1000px;
+  margin: 90px auto 0;
+}
+.skills .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+.skills h2 {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 32px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.skill {
+  padding: 24px 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #e3dc9a;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.skill:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(10, 10, 90, 0.12);
+}
+
+.skill-img {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  padding: 12px;
+  background: var(--blob);        /* fond beige tant que l'image manque */
+  border-radius: 50%;
+}
+.skill-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  font-size: 0;                   /* cache le texte alternatif si l'image manque */
+  color: transparent;
+}
+
+.skill h3 { font-size: 15px; font-weight: 800; margin: 0 0 4px; }
+.skill p { font-size: 12px; margin: 0; }
+
+@media (max-width: 900px) {
+  .skills-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .skills { margin-top: 60px; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
