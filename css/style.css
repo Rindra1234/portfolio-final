@@ -10,6 +10,26 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 /* ---------- Page entièrement jaune ---------- */
+
+nav {
+  position: sticky;                 /* reste collé en haut */
+  top: 0;
+  z-index: 100;                     /* passe au-dessus du contenu */
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+
+  /* fond jaune sur toute la largeur, pour que le contenu
+     ne soit pas visible derrière le menu quand on défile */
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+}
+
 html, body { min-height: 100%; }
 
 body {
