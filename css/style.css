@@ -26,7 +26,6 @@ body {
 }
 
 /* ---------- Navigation ---------- */
-/* ---------- Navigation ---------- */
 nav {
   max-width: 760px;
   margin: 0 auto;
@@ -50,6 +49,10 @@ nav .social {
   font-size: 18px;
 }
 nav .social svg { width: 18px; height: 18px; fill: var(--ink); display: block; }
+
+/* Lien actif dans le menu */
+nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
+nav a.logo { text-decoration: none; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -146,18 +149,71 @@ h1 {
   fill: none;
 }
 
-/* ---------- Mobile ---------- */
-  nav { font-size: 13px; }
-  nav .logo { width: auto; font-size: 16px; }
-  nav ul { gap: 16px; }
-  nav .social { display: none; }
+/* ====================================================== */
+/* ---------- Skills (logos bien ronds et alignés) ---------- */
+/* ====================================================== */
+.skills {
+  max-width: 1000px;
+  margin: 90px auto 0;
+}
+.skills .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+.skills h2 {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 32px;
+}
 
-  /* ====== Page Contact (s'ajoute à style.css) ====== */
+/* 6 cartes sur une seule ligne, toutes de la même taille */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
 
-/* Lien actif dans le menu */
-nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
-nav a.logo { text-decoration: none; }
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* tout est centré */
+  padding: 22px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #e3dc9a;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.skill:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(10, 10, 90, 0.12);
+}
 
+/* Logo : cercle parfait, même taille pour tous */
+.skill-img {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  margin: 0 0 14px;
+  background: #fff;
+  border: 2px solid var(--blob);
+  border-radius: 50%;
+  overflow: hidden;             /* coupe tout ce qui dépasse du cercle */
+}
+.skill-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* l'image remplit tout le cercle */
+  border-radius: 50%;
+  display: block;
+  font-size: 0;                 /* cache le texte alternatif si l'image manque */
+  color: transparent;
+}
+
+.skill h3 { font-size: 15px; font-weight: 800; margin: 0 0 4px; }
+.skill p { font-size: 12px; margin: 0; }
+
+/* ====================================================== */
+/* ---------- Page Contact ---------- */
+/* ====================================================== */
 .contact {
   max-width: 760px;
   margin: 70px auto 0;
@@ -167,7 +223,6 @@ nav a.logo { text-decoration: none; }
   gap: 48px;
 }
 
-/* ---------- Colonne gauche ---------- */
 .intro { flex: 1; min-width: 0; }
 .intro .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
 .intro .lead { font-size: 14px; line-height: 1.7; margin: 0 0 28px; max-width: 340px; }
@@ -190,7 +245,6 @@ nav a.logo { text-decoration: none; }
   fill: none;
 }
 
-/* ---------- Formulaire ---------- */
 .form-card {
   flex: 1;
   min-width: 0;
@@ -227,35 +281,24 @@ nav a.logo { text-decoration: none; }
 
 .form-card .btn { cursor: pointer; font-family: 'Poppins', system-ui, sans-serif; padding: 10px 18px; }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 720px) {
-  .contact { flex-direction: column; margin-top: 40px; gap: 36px; }
-  .form-card { max-width: none; width: 100%; }
-}
-
-/* ====== Page Projets (s'ajoute à style.css) ====== */
-
-nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
-nav a.logo { text-decoration: none; }
-
+/* ====================================================== */
+/* ---------- Page Projets ---------- */
+/* ====================================================== */
 .projects {
   max-width: 1000px;
   margin: 60px auto 0;
 }
 
-/* ---------- En-tête ---------- */
 .projects-head { margin-bottom: 44px; }
 .projects-head .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
 .projects-head .lead { font-size: 14px; line-height: 1.7; margin: 0; max-width: 460px; }
 
-/* ---------- Grille de 3 projets ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
 
-/* ---------- Carte projet ---------- */
 .project {
   display: flex;
   flex-direction: column;
@@ -270,10 +313,9 @@ nav a.logo { text-decoration: none; }
   box-shadow: 0 14px 28px rgba(10, 10, 90, 0.12);
 }
 
-/* Photo du projet */
 .thumb {
   aspect-ratio: 4 / 3;
-  background: var(--blob);   /* couleur affichée tant que la photo n'est pas ajoutée */
+  background: var(--blob);
   overflow: hidden;
 }
 .thumb img {
@@ -281,13 +323,12 @@ nav a.logo { text-decoration: none; }
   height: 100%;
   object-fit: cover;
   display: block;
-  font-size: 0;              /* cache le texte alternatif si la photo manque */
+  font-size: 0;
   color: transparent;
   transition: transform 0.4s ease;
 }
 .project:hover .thumb img { transform: scale(1.05); }
 
-/* Texte */
 .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
 .body h2 { font-size: 19px; font-weight: 800; margin: 0 0 8px; }
 .body p { font-size: 13px; line-height: 1.65; margin: 0 0 14px; }
@@ -302,7 +343,6 @@ nav a.logo { text-decoration: none; }
   border-radius: 20px;
 }
 
-/* Boutons en bas de carte */
 .links { margin-top: auto; display: flex; align-items: center; gap: 16px; }
 .links .btn { cursor: pointer; }
 .links .code {
@@ -313,75 +353,35 @@ nav a.logo { text-decoration: none; }
   text-underline-offset: 4px;
 }
 
-/* ---------- Tablette ---------- */
+/* ====================================================== */
+/* ---------- Responsive ---------- */
+/* ====================================================== */
+
+/* Tablette */
 @media (max-width: 900px) {
+  .skills-grid { grid-template-columns: repeat(3, 1fr); }   /* 2 lignes de 3 */
   .grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---------- Mobile ---------- */
+/* Mobile */
 @media (max-width: 720px) {
+  nav { font-size: 13px; }
+  nav .logo { width: auto; font-size: 16px; }
+  nav ul { gap: 16px; }
+  nav .social { display: none; }
+
+  .hero { flex-direction: column; align-items: flex-start; margin-top: 40px; }
+  .visual { align-self: center; margin: 20px 20px 0; }
+
+  .contact { flex-direction: column; margin-top: 40px; gap: 36px; }
+  .form-card { max-width: none; width: 100%; }
+
   .projects { margin-top: 40px; }
 }
-@media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
-}
 
-/* ---------- Skills ---------- */
-.skills {
-  max-width: 1000px;
-  margin: 90px auto 0;
-}
-.skills .hello { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
-.skills h2 {
-  font-size: clamp(32px, 5vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  margin: 0 0 32px;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
-}
-
-.skill {
-  padding: 24px 16px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid #e3dc9a;
-  border-radius: 14px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.skill:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 28px rgba(10, 10, 90, 0.12);
-}
-
-.skill-img {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 14px;
-  padding: 12px;
-  background: var(--blob);        /* fond beige tant que l'image manque */
-  border-radius: 50%;
-}
-.skill-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  font-size: 0;                   /* cache le texte alternatif si l'image manque */
-  color: transparent;
-}
-
-.skill h3 { font-size: 15px; font-weight: 800; margin: 0 0 4px; }
-.skill p { font-size: 12px; margin: 0; }
-
-@media (max-width: 900px) {
-  .skills-grid { grid-template-columns: repeat(3, 1fr); }
-}
+/* Petit mobile */
 @media (max-width: 560px) {
   .skills { margin-top: 60px; }
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }    /* 3 lignes de 2 */
+  .grid { grid-template-columns: 1fr; }
 }
